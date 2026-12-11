@@ -81,3 +81,7 @@ desktop.ini
 
 # ── Claude Code local settings ────────────────────────────
 .claude/settings.local.json
+/.claude/settings.local.json
+/.claude/agent-calls.jsonl
+/CLAUDE.local.md
+/.claude.bak-*/
