@@ -159,9 +159,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P8-1 · Short-term Redis conversation memory | `feature/memory-short-term` | Pending ❌ |
-| P8-2 · Long-term persistent session memory | `feature/memory-long-term` | Pending ❌ |
-| P8-3 · Four-scope memory service (`memory/memory_service.py`) | `feature/memory-service` | Pending ❌ |
+| P8-1 · Short-term Redis conversation memory | `feature/memory-short-term` | Completed ✅ |
+| P8-2 · Long-term persistent session memory | `feature/memory-long-term` | Completed ✅ |
+| P8-3 · Four-scope memory service (`memory/memory_service.py`) | `feature/memory-service` | Completed ✅ |
 
 
 ---
@@ -177,10 +177,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P9-1 · Deterministic analysis, decomposition and routing rules (`agents/rules.py`) | `feature/agent-rules` | Pending ❌ |
-| P9-2 · SQL agent — validated query execution (`agents/nodes/`) | `feature/agent-sql` | Pending ❌ |
-| P9-3 · Graph agent — typed Cypher traversals | `feature/agent-graph` | Pending ❌ |
-| P9-4 · Integration protocols and mock adapters (`integrations/protocols.py`) | `feature/integrations-protocols` | Pending ❌ |
+| P9-1 · Deterministic analysis, decomposition and routing rules (`agents/rules.py`) | `feature/agent-rules` | Completed ✅ |
+| P9-2 · SQL agent — validated query execution (`agents/nodes/`) | `feature/agent-sql` | Completed ✅ |
+| P9-3 · Graph agent — typed Cypher traversals | `feature/agent-graph` | Completed ✅ |
+| P9-4 · Integration protocols and mock adapters (`integrations/protocols.py`) | `feature/integrations-protocols` | Completed ✅ |
 
 
 ---
@@ -196,15 +196,15 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P10-1 · Analyze query node — intent, entities, time range, flags | `feature/nodes-analyze-query` | Pending ❌ |
-| P10-2 · Assess complexity node (`simple / moderate / complex`) | `feature/nodes-assess-complexity` | Pending ❌ |
-| P10-3 · Decompose node — ≤ `MAX_SUBQUESTIONS` sub-questions | `feature/nodes-decompose` | Pending ❌ |
-| P10-4 · Route retrieval node — one strategy per sub-question | `feature/nodes-route-retrieval` | Pending ❌ |
-| P10-5 · Retrieval orchestration and collect evidence node (merge, dedupe, id) | `feature/nodes-retrieval-collect` | Pending ❌ |
-| P10-6 · Check missing evidence and bounded corrective retrieval nodes | `feature/nodes-corrective-retrieval` | Pending ❌ |
-| P10-7 · Verify evidence node — claim-against-evidence check | `feature/nodes-verify-evidence` | Pending ❌ |
-| P10-8 · Synthesize answer node — `[n]` citation markers | `feature/nodes-synthesize-answer` | Pending ❌ |
-| P10-9 · Verify citations node — every `[n]` resolves | `feature/nodes-verify-citations` | Pending ❌ |
+| P10-1 · Analyze query node — intent, entities, time range, flags | `feature/nodes-analyze-query` | Completed ✅ |
+| P10-2 · Assess complexity node (`simple / moderate / complex`) | `feature/nodes-assess-complexity` | Completed ✅ |
+| P10-3 · Decompose node — ≤ `MAX_SUBQUESTIONS` sub-questions | `feature/nodes-decompose` | Completed ✅ |
+| P10-4 · Route retrieval node — one strategy per sub-question | `feature/nodes-route-retrieval` | Completed ✅ |
+| P10-5 · Retrieval orchestration and collect evidence node (merge, dedupe, id) | `feature/nodes-retrieval-collect` | Completed ✅ |
+| P10-6 · Check missing evidence and bounded corrective retrieval nodes | `feature/nodes-corrective-retrieval` | Completed ✅ |
+| P10-7 · Verify evidence node — claim-against-evidence check | `feature/nodes-verify-evidence` | Completed ✅ |
+| P10-8 · Synthesize answer node — `[n]` citation markers | `feature/nodes-synthesize-answer` | Completed ✅ |
+| P10-9 · Verify citations node — every `[n]` resolves | `feature/nodes-verify-citations` | Completed ✅ |
 
 
 ---
@@ -345,12 +345,12 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 5 | LLM and schema foundation | 3 | 3 |
 | 6 | RAG pipeline | 5 | 5 |
 | 7 | Guardrails and safety | 4 | 4 |
-| 8 | Memory | 3 | 0 |
-| 9 | Deterministic rules and specialist agents | 4 | 0 |
-| 10 | Research workflow nodes | 9 | 0 |
+| 8 | Memory | 3 | 3 |
+| 9 | Deterministic rules and specialist agents | 4 | 4 |
+| 10 | Research workflow nodes | 9 | 9 |
 | 11 | Graph orchestration and research service | 4 | 0 |
 | 12 | Document management and approval gate | 3 | 0 |
 | 13 | Frontend research console | 5 | 0 |
 | 14 | Evaluation and delivery | 5 | 0 |
-| **Total** | | **60** | **27** |
+| **Total** | | **60** | **43** |
 
