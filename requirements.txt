@@ -1,3 +1,13 @@
+# Core AI / workflow
 langchain
 langgraph
 openai
+
+# Phase 3 — Identity and Request Guards
+fastapi>=0.115.0
+uvicorn[standard]>=0.30.0
+python-jose[cryptography]>=3.3.0
+pydantic-settings>=2.0.0
+redis>=5.0.0
+fakeredis>=2.20.0
+python-multipart>=0.0.9

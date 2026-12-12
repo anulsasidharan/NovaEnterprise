@@ -17,10 +17,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P1-1 · Settings, config, and JSON structured logging | `feature/backend-config-logging` | Pending ❌ |
-| P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | Pending ❌ |
-| P1-3 · Offline pytest harness and conftest fixtures | `feature/test-harness-offline` | Pending ❌ |
-| P1-4 · Makefile, `.env.example`, and project README | `feature/makefile-env-example` | Pending ❌ |
+| P1-1 · Settings, config, and JSON structured logging | `feature/backend-config-logging` | Completed ✅ |
+| P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | Completed ✅ |
+| P1-3 · Offline pytest harness and conftest fixtures | `feature/test-harness-offline` | Completed ✅ |
+| P1-4 · Makefile, `.env.example`, and project README | `feature/makefile-env-example` | Completed ✅ |
 
 ---
 
@@ -31,10 +31,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P2-1 · SQLAlchemy models, enums, and DB bootstrap | `feature/sqlalchemy-models` | Pending ❌ |
-| P2-2 · Repository layer (research, document, graph, audit) | `feature/repository-layer` | Pending ❌ |
-| P2-3 · Sample data files (teams, employees, services, customers, incidents, decisions, tickets) | `feature/sample-data-files` | Pending ❌ |
-| P2-4 · Seed service and document ingest bootstrap | `feature/seed-service-bootstrap` | Pending ❌ |
+| P2-1 · SQLAlchemy models, enums, and DB bootstrap | `feature/sqlalchemy-models` | Completed ✅ |
+| P2-2 · Repository layer (research, document, graph, audit) | `feature/repository-layer` | Completed ✅ |
+| P2-3 · Sample data files (teams, employees, services, customers, incidents, decisions, tickets) | `feature/sample-data-files` | Completed ✅ |
+| P2-4 · Seed service and document ingest bootstrap | `feature/seed-service-bootstrap` | Completed ✅ |
 
 ---
 
@@ -45,10 +45,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P3-1 · JWT auth and `require_role` RBAC | `feature/jwt-rbac` | Pending ❌ |
-| P3-2 · Demo auth routes and role-scoped tokens | `feature/auth-demo-routes` | Pending ❌ |
-| P3-3 · Redis token-bucket rate limiting | `feature/rate-limit-redis` | Pending ❌ |
-| P3-4 · Audit middleware and middleware ordering | `feature/audit-middleware` | Pending ❌ |
+| P3-1 · JWT auth and `require_role` RBAC | `feature/jwt-rbac` | Completed ✅ |
+| P3-2 · Demo auth routes and role-scoped tokens | `feature/auth-demo-routes` | Completed ✅ |
+| P3-3 · Redis token-bucket rate limiting | `feature/rate-limit-redis` | Completed ✅ |
+| P3-4 · Audit middleware and middleware ordering | `feature/audit-middleware` | Completed ✅ |
 
 ---
 
@@ -239,9 +239,9 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
-| 1 | Runtime skeleton | 4 | 0 |
-| 2 | Persistence and seed data | 4 | 0 |
-| 3 | Identity and request guards | 4 | 0 |
+| 1 | Runtime skeleton | 4 | 4 |
+| 2 | Persistence and seed data | 4 | 4 |
+| 3 | Identity and request guards | 4 | 4 |
 | 4 | Browse and contract API | 3 | 0 |
 | 5 | LLM and schema foundation | 3 | 0 |
 | 6 | RAG pipeline | 5 | 0 |
@@ -253,4 +253,4 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 12 | Document management and approval gate | 3 | 0 |
 | 13 | Frontend research console | 5 | 0 |
 | 14 | Evaluation and delivery | 5 | 0 |
-| **Total** | | **60** | **0** |
+| **Total** | | **60** | **12** |
