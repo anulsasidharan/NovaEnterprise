@@ -59,9 +59,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P4-1 · API contract and frontend assumptions docs | `feature/api-contract-docs` | Pending ❌ |
-| P4-2 · Browse routes (customers, incidents, decisions, graph entities) | `feature/api-browse-routes` | Pending ❌ |
-| P4-3 · Research session status and workflow events API | `feature/api-research-status` | Pending ❌ |
+| P4-1 · API contract and frontend assumptions docs | `feature/api-contract-docs` | Completed ✅ |
+| P4-2 · Browse routes (customers, incidents, decisions, graph entities) | `feature/api-browse-routes` | Completed ✅ |
+| P4-3 · Research session status and workflow events API | `feature/api-research-status` | Completed ✅ |
 
 ---
 
@@ -242,7 +242,7 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 1 | Runtime skeleton | 4 | 4 |
 | 2 | Persistence and seed data | 4 | 4 |
 | 3 | Identity and request guards | 4 | 4 |
-| 4 | Browse and contract API | 3 | 0 |
+| 4 | Browse and contract API | 3 | 3 |
 | 5 | LLM and schema foundation | 3 | 0 |
 | 6 | RAG pipeline | 5 | 0 |
 | 7 | Guardrails and safety | 4 | 0 |
@@ -253,4 +253,4 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 12 | Document management and approval gate | 3 | 0 |
 | 13 | Frontend research console | 5 | 0 |
 | 14 | Evaluation and delivery | 5 | 0 |
-| **Total** | | **60** | **12** |
+| **Total** | | **60** | **15** |
