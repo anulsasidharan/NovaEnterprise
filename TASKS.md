@@ -1,4 +1,4 @@
-# NovaEnterprise — Task Tracker
+﻿# NovaEnterprise — Task Tracker
 
 
 > Concise checklist for GitHub-visible progress.
@@ -220,10 +220,10 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P11-1 · LangGraph `ResearchState` and in-memory checkpointer | `feature/graph-state-checkpointer` | Pending ❌ |
-| P11-2 · Graph wiring — `GRAPH_NODES`, `GRAPH_EDGES`, `build_graph()` (`agents/graph.py`) | `feature/graph-wiring` | Pending ❌ |
-| P11-3 · Observability tracer and workflow events persistence | `feature/graph-tracer-events` | Pending ❌ |
-| P11-4 · Research service with background task, `_persist`, and 202 polling contract | `feature/research-service-background` | Pending ❌ |
+| P11-1 · LangGraph `ResearchState` and in-memory checkpointer | `feature/graph-state-checkpointer` | Completed ✅ |
+| P11-2 · Graph wiring — `GRAPH_NODES`, `GRAPH_EDGES`, `build_graph()` (`agents/graph.py`) | `feature/graph-wiring` | Completed ✅ |
+| P11-3 · Observability tracer and workflow events persistence | `feature/graph-tracer-events` | Completed ✅ |
+| P11-4 · Research service with background task, `_persist`, and 202 polling contract | `feature/research-service-background` | Completed ✅ |
 
 
 ---
@@ -239,9 +239,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P12-1 · Document upload API — validation, extension allowlist, size limit | `feature/api-documents-upload` | Pending ❌ |
-| P12-2 · Approval service — approval requests, decide, and status | `feature/approval-service` | Pending ❌ |
-| P12-3 · Document delete approval gate and admin approve/reject routes | `feature/api-documents-approval` | Pending ❌ |
+| P12-1 · Document upload API — validation, extension allowlist, size limit | `feature/api-documents-upload` | Completed ✅ |
+| P12-2 · Approval service — approval requests, decide, and status | `feature/approval-service` | Completed ✅ |
+| P12-3 · Document delete approval gate and admin approve/reject routes | `feature/api-documents-approval` | Completed ✅ |
 
 
 ---
@@ -257,11 +257,11 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P13-1 · Next.js 15 app shell and navigation layout | `feature/frontend-app-shell` | Pending ❌ |
-| P13-2 · Typed API client (`/api/v1` wrappers) | `feature/frontend-api-client` | Pending ❌ |
-| P13-3 · Login page and role-aware layout | `feature/frontend-auth-layout` | Pending ❌ |
-| P13-4 · Search page and research session detail with live polling (`/search`, `/research/[id]`) | `feature/frontend-research-pages` | Pending ❌ |
-| P13-5 · Knowledge graph browser and documents management pages | `feature/frontend-graph-documents` | Pending ❌ |
+| P13-1 · Next.js 15 app shell and navigation layout | `feature/frontend-app-shell` | Completed ✅ |
+| P13-2 · Typed API client (`/api/v1` wrappers) | `feature/frontend-api-client` | Completed ✅ |
+| P13-3 · Login page and role-aware layout | `feature/frontend-auth-layout` | Completed ✅ |
+| P13-4 · Search page and research session detail with live polling (`/search`, `/research/[id]`) | `feature/frontend-research-pages` | Completed ✅ |
+| P13-5 · Knowledge graph browser and documents management pages | `feature/frontend-graph-documents` | Completed ✅ |
 
 
 ---
@@ -277,11 +277,11 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P14-1 · Evaluation dataset (`tests/evaluation/datasets/eval_cases.json`) | `feature/eval-dataset` | Pending ❌ |
-| P14-2 · Evaluation script and six metrics (`tests/evaluation/evaluate.py`) | `feature/eval-script-metrics` | Pending ❌ |
-| P14-3 · CI thresholds and `test_evaluation.py` (thresholds below observed scores) | `feature/eval-ci-thresholds` | Pending ❌ |
-| P14-4 · Backend and frontend Dockerfiles and Compose stack | `feature/docker-compose` | Pending ❌ |
-| P14-5 · Terraform scaffolds and GitHub Actions CI | `feature/delivery-terraform-ci` | Pending ❌ |
+| P14-1 · Evaluation dataset (`tests/evaluation/datasets/eval_cases.json`) | `feature/eval-dataset` | Completed ✅ |
+| P14-2 · Evaluation script and six metrics (`tests/evaluation/evaluate.py`) | `feature/eval-script-metrics` | Completed ✅ |
+| P14-3 · CI thresholds and `test_evaluation.py` (thresholds below observed scores) | `feature/eval-ci-thresholds` | Completed ✅ |
+| P14-4 · Backend and frontend Dockerfiles and Compose stack | `feature/docker-compose` | Completed ✅ |
+| P14-5 · Terraform scaffolds and GitHub Actions CI | `feature/delivery-terraform-ci` | Completed ✅ |
 
 
 ---
@@ -348,9 +348,8 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 8 | Memory | 3 | 3 |
 | 9 | Deterministic rules and specialist agents | 4 | 4 |
 | 10 | Research workflow nodes | 9 | 9 |
-| 11 | Graph orchestration and research service | 4 | 0 |
-| 12 | Document management and approval gate | 3 | 0 |
-| 13 | Frontend research console | 5 | 0 |
-| 14 | Evaluation and delivery | 5 | 0 |
-| **Total** | | **60** | **43** |
-
+| 11 | Graph orchestration and research service | 4 | 4 |
+| 12 | Document management and approval gate | 3 | 3 |
+| 13 | Frontend research console | 5 | 5 |
+| 14 | Evaluation and delivery | 5 | 5 |
+| **Total** | | **60** | **60** |

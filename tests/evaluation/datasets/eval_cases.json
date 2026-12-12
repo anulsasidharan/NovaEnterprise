@@ -1,0 +1,59 @@
+[
+  {
+    "id": "eval-001",
+    "question": "Which customers were impacted by the Payments API last quarter, what incidents occurred, which teams own those services, and what decisions were taken to prevent recurrence?",
+    "type": "canonical",
+    "expected": {
+      "complexity": "complex",
+      "strategies_used": ["graph", "sql", "vector"],
+      "min_sub_questions": 3,
+      "min_evidence_count": 5,
+      "entity": "Payments API"
+    }
+  },
+  {
+    "id": "eval-002",
+    "question": "What is our data retention policy?",
+    "type": "simple",
+    "expected": {
+      "complexity": "simple",
+      "max_sub_questions": 1,
+      "strategies_used": ["vector"]
+    }
+  },
+  {
+    "id": "eval-003",
+    "question": "Which incidents affected enterprise customers in Q3?",
+    "type": "sql_graph",
+    "expected": {
+      "complexity": "moderate",
+      "strategies_used_contains": ["sql"]
+    }
+  },
+  {
+    "id": "eval-004",
+    "question": "Who owns the Identity Service and what are their oncall procedures?",
+    "type": "graph_vector",
+    "expected": {
+      "complexity": "moderate",
+      "strategies_used_contains": ["graph"]
+    }
+  },
+  {
+    "id": "eval-005",
+    "question": "What ADRs were made to prevent Payments API failures?",
+    "type": "hybrid",
+    "expected": {
+      "complexity": "moderate"
+    }
+  },
+  {
+    "id": "eval-006",
+    "question": "How many incidents occurred last quarter?",
+    "type": "sql",
+    "expected": {
+      "complexity": "moderate",
+      "strategies_used_contains": ["sql"]
+    }
+  }
+]
