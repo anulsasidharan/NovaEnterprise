@@ -72,9 +72,9 @@ Sub-tasks in the same phase that do not share files can be open at the same time
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P5-1 · LLM provider abstraction with 8 providers (`get_llm` / `get_embedding_model`) | `feature/llm-provider` | Pending ❌ |
-| P5-2 · Fake LLM and fake embedding provider for offline mode | `feature/fake-llm-provider` | Pending ❌ |
-| P5-3 · `Evidence` schema, `ResearchState`, and shared Pydantic models | `feature/schemas-evidence-state` | Pending ❌ |
+| P5-1 · LLM provider abstraction with 8 providers (`get_llm` / `get_embedding_model`) | `feature/llm-provider` | Completed ✅ |
+| P5-2 · Fake LLM and fake embedding provider for offline mode | `feature/fake-llm-provider` | Completed ✅ |
+| P5-3 · `Evidence` schema, `ResearchState`, and shared Pydantic models | `feature/schemas-evidence-state` | Completed ✅ |
 
 ---
 
@@ -243,7 +243,7 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 2 | Persistence and seed data | 4 | 4 |
 | 3 | Identity and request guards | 4 | 4 |
 | 4 | Browse and contract API | 3 | 3 |
-| 5 | LLM and schema foundation | 3 | 0 |
+| 5 | LLM and schema foundation | 3 | 3 |
 | 6 | RAG pipeline | 5 | 0 |
 | 7 | Guardrails and safety | 4 | 0 |
 | 8 | Memory | 3 | 0 |
@@ -253,4 +253,4 @@ Phases 5, 6, 7, 8, 12, and 13 can all proceed in parallel once Phase 2 and Phase
 | 12 | Document management and approval gate | 3 | 0 |
 | 13 | Frontend research console | 5 | 0 |
 | 14 | Evaluation and delivery | 5 | 0 |
-| **Total** | | **60** | **15** |
+| **Total** | | **60** | **18** |
