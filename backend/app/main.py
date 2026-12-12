@@ -21,7 +21,9 @@ Result: every response (including 429s from rate limiter) carries X-Request-ID.
 from fastapi import FastAPI
 
 from .api.auth import router as auth_router
+from .api.browse import router as browse_router
 from .api.health import router as health_router
+from .api.research import router as research_router
 from .middleware.audit import AuditMiddleware
 from .middleware.rate_limit import RateLimitMiddleware
 from .middleware.request_context import RequestContextMiddleware
@@ -39,6 +41,8 @@ def create_app() -> FastAPI:
 
     app.include_router(health_router)
     app.include_router(auth_router)
+    app.include_router(browse_router)
+    app.include_router(research_router)
 
     # Middleware stack — last added = outermost (hits requests first).
     app.add_middleware(RateLimitMiddleware)       # innermost: enforce rate limits
