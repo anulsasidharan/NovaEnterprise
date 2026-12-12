@@ -391,6 +391,65 @@ class SQLRetriever:
             ))
         return evidence
 
+    def retrieve(self, query: str) -> list[Evidence]:
+        """
+        High-level retrieval used by SQLAgent (Phase 9).
+
+        Routes the natural-language query to appropriate templates by scanning
+        for service names and time-range keywords.
+        """
+        evidence: list[Evidence] = []
+        q_lower = query.lower()
+
+        service_names = [
+            "Payments API", "Identity Service", "Data Pipeline",
+            "Analytics Dashboard", "Notification Service", "Billing Engine",
+            "Customer Portal", "Search Service",
+        ]
+        matched_service: str | None = None
+        for svc in service_names:
+            if svc.lower() in q_lower:
+                matched_service = svc
+                break
+
+        if matched_service:
+            if "last quarter" in q_lower:
+                evidence.extend(
+                    self.get_incidents_last_quarter(
+                        matched_service, "2024-07-01", "2024-10-01",
+                    )
+                )
+            else:
+                evidence.extend(self.get_incidents_by_service(matched_service))
+        else:
+            evidence.extend(self.get_open_incidents())
+
+        return evidence
+
+    def execute_raw(self, sql: str) -> list[Evidence]:
+        """
+        Execute a pre-validated SQL string and return Evidence objects.
+
+        validate_sql() MUST be called by the caller before this method.
+        The SQLAgent always validates first (Phase 9 P9-2).
+        """
+        validate_sql(sql)
+        with self._cursor() as cur:
+            cur.execute(sql)
+            rows = [dict(r) for r in cur.fetchall()]
+        evidence: list[Evidence] = []
+        for row in rows:
+            content = ", ".join(f"{k}: {v}" for k, v in row.items())
+            evidence.append(Evidence(
+                id=f"ev-sql-raw-{uuid.uuid4().hex[:8]}",
+                source_type=SourceTypeEnum.sql,
+                locator=sql,
+                content=content,
+                score=1.0,
+                metadata={"raw_sql": True},
+            ))
+        return evidence
+
     def get_open_incidents(self) -> list[Evidence]:
         """Return all currently open incidents."""
         rows, sql = self._execute_template("open_incidents", {})
