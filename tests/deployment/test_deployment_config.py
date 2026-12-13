@@ -41,7 +41,13 @@ def test_env_example_covers_every_setting():
 
 
 def test_no_env_file_committed():
-    assert not (ROOT / ".env").exists() or ".env" in (ROOT.parent / ".gitignore").read_text(encoding="utf-8")
+    if not (ROOT / ".env").exists():
+        return
+    # Standalone repo: <project>/.gitignore. Inside the course monorepo: the parent's .gitignore.
+    ignore_files = [p for p in (ROOT / ".gitignore", ROOT.parent / ".gitignore") if p.exists()]
+    assert any(
+        ".env" in p.read_text(encoding="utf-8").splitlines() for p in ignore_files
+    ), ".env exists but no .gitignore excludes it"
 
 
 def test_database_sql_files_exist():

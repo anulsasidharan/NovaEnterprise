@@ -348,7 +348,7 @@ def llm_info() -> dict[str, Any]:
         "embedding_model": settings.embedding_model
         or DEFAULT_EMBEDDING_MODELS.get(settings.embedding_provider),
         "api_key_configured": bool(settings.llm_api_key),
-        "tracing": settings.langchain_tracing_v2,
+        "tracing": settings.tracing_enabled,
     }
 
 

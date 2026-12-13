@@ -10,6 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
+from pydantic import AliasChoices, Field
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LLMProvider = Literal[
@@ -56,7 +57,8 @@ class Settings(BaseSettings):
     # ---- graph store (Neo4j for relationship-heavy questions) ----
     graph_store: Literal["neo4j", "memory"] = "memory"
     neo4j_uri: str = "bolt://localhost:7687"
-    neo4j_user: str = "neo4j"
+    # Neo4j Aura's downloaded credentials file calls this NEO4J_USERNAME; accept both spellings.
+    neo4j_user: str = Field(default="neo4j", validation_alias=AliasChoices("NEO4J_USER", "NEO4J_USERNAME"))
     neo4j_password: str = "password"
     neo4j_database: str = "neo4j"
 
@@ -75,7 +77,16 @@ class Settings(BaseSettings):
     embedding_base_url: str = ""
     embedding_dimensions: int = 384
 
-    # ---- observability ----
+    # ---- observability (LangSmith) ----
+    # LANGSMITH_* names are current; the LANGCHAIN_* names are legacy aliases kept so existing
+    # .env files and the cloud deployments (which set LANGCHAIN_*) keep working.
+    langsmith_tracing: bool = False
+    langsmith_api_key: str = ""
+    langsmith_endpoint: str = "https://api.smith.langchain.com"
+    langsmith_project: str = ""
+    # Agent address: when BOTH are set, traces go to this agent's environment instead of a project.
+    langsmith_agent_id: str = ""  # DNS label, e.g. "nova"
+    langsmith_agent_environment: str = ""  # local | development | staging | production
     langchain_tracing_v2: bool = False
     langchain_api_key: str = ""
     langchain_project: str = "novaenterprise-intelligence"
@@ -102,6 +113,22 @@ class Settings(BaseSettings):
     def effective_jwt_secret(self) -> str:
         # Supabase-issued JWTs are verified with the project's JWT secret.
         return self.supabase_jwt_secret or self.jwt_secret
+
+    @property
+    def tracing_enabled(self) -> bool:
+        return (self.langsmith_tracing or self.langchain_tracing_v2) and bool(self.tracing_api_key)
+
+    @property
+    def tracing_api_key(self) -> str:
+        return self.langsmith_api_key or self.langchain_api_key
+
+    @property
+    def tracing_project(self) -> str:
+        return self.langsmith_project or self.langchain_project
+
+    @property
+    def uses_agent_address(self) -> bool:
+        return bool(self.langsmith_agent_id and self.langsmith_agent_environment)
 
     @property
     def is_sqlite(self) -> bool:

@@ -17,7 +17,7 @@ from app.api.health import router as health_router
 from app.api.router import api_router
 from app.core.config import settings
 from app.core.logging import setup_logging
-from app.core.observability import configure_langsmith
+from app.core.observability import configure_langsmith, tracing_destination
 from app.middleware.request_context import AuditMiddleware, RateLimitMiddleware, RequestIdMiddleware
 
 logger = logging.getLogger(__name__)
@@ -27,7 +27,9 @@ logger = logging.getLogger(__name__)
 async def lifespan(app: FastAPI) -> AsyncIterator[None]:
     setup_logging()
     if configure_langsmith():
-        logger.info("LangSmith tracing enabled (project=%s)", settings.langchain_project)
+        logger.info(
+            "LangSmith tracing enabled (%s, endpoint=%s)", tracing_destination(), settings.langsmith_endpoint
+        )
     from app.services.seed_service import bootstrap_demo_data
 
     await bootstrap_demo_data()
