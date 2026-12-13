@@ -24,15 +24,68 @@ from app.models import WorkflowEvent
 logger = logging.getLogger("workflow")
 
 
+# Env vars that name a tracing project. The SDK refuses to trace (logs and drops the run) when
+# the environment names both a project and an agent address, so address mode must clear these.
+_PROJECT_ENV_VARS = ("LANGSMITH_PROJECT", "LANGCHAIN_PROJECT", "LANGSMITH_SESSION", "LANGCHAIN_SESSION")
+
+
+def tracing_destination() -> str:
+    """Human-readable destination for logs: `agent nova/local` or `project <name>`."""
+    if settings.uses_agent_address:
+        return f"agent {settings.langsmith_agent_id}/{settings.langsmith_agent_environment.lower()}"
+    return f"project {settings.tracing_project}"
+
+
 def configure_langsmith() -> bool:
-    """Push LangSmith settings into the environment LangChain reads."""
-    if settings.langchain_tracing_v2 and settings.langchain_api_key:
-        os.environ["LANGCHAIN_TRACING_V2"] = "true"
-        os.environ["LANGSMITH_TRACING"] = "true"
-        os.environ["LANGCHAIN_API_KEY"] = settings.langchain_api_key
-        os.environ["LANGCHAIN_PROJECT"] = settings.langchain_project
-        return True
-    return False
+    """Push LangSmith settings into the environment the langsmith SDK and LangChain read.
+
+    pydantic-settings reads `.env` into `settings` but not into `os.environ`, and the SDK only
+    looks at `os.environ`, so this must run before the first traced call (the app lifespan).
+    Traces go to the agent address (LANGSMITH_AGENT_ID + LANGSMITH_AGENT_ENVIRONMENT) when both
+    are set, otherwise to the project.
+    """
+    if not settings.tracing_enabled:
+        return False
+
+    if settings.uses_agent_address:
+        from langsmith import agent_address
+
+        try:  # validate now so a bad id fails loudly at startup, not silently per run
+            agent_address(settings.langsmith_agent_id, settings.langsmith_agent_environment)
+        except Exception as exc:  # noqa: BLE001
+            logger.error("LangSmith tracing disabled: invalid agent address: %s", exc)
+            return False
+
+    os.environ["LANGSMITH_TRACING"] = "true"
+    os.environ["LANGSMITH_API_KEY"] = settings.tracing_api_key
+    os.environ["LANGSMITH_ENDPOINT"] = settings.langsmith_endpoint
+    # Drop the legacy names so a stale value in the shell can't disagree with the ones above.
+    # (TRACING_V2 is checked before TRACING, so a leftover "false" there would switch tracing off.)
+    for legacy in ("LANGCHAIN_TRACING_V2", "LANGSMITH_TRACING_V2", "LANGCHAIN_API_KEY", "LANGCHAIN_ENDPOINT"):
+        os.environ.pop(legacy, None)
+
+    if settings.uses_agent_address:
+        os.environ["LANGSMITH_AGENT_ID"] = settings.langsmith_agent_id
+        os.environ["LANGSMITH_AGENT_ENVIRONMENT"] = settings.langsmith_agent_environment
+        for name in _PROJECT_ENV_VARS:
+            os.environ.pop(name, None)
+    else:
+        os.environ.pop("LANGSMITH_AGENT_ID", None)
+        os.environ.pop("LANGSMITH_AGENT_ENVIRONMENT", None)
+        os.environ["LANGSMITH_PROJECT"] = settings.tracing_project
+
+    _clear_langsmith_env_cache()
+    return True
+
+
+def _clear_langsmith_env_cache() -> None:
+    """The SDK memoises env lookups; forget anything read before we set the variables."""
+    from langsmith import utils as ls_utils
+
+    for fn in (ls_utils.get_env_var, ls_utils.get_tracer_project):
+        cache_clear = getattr(fn, "cache_clear", None)
+        if cache_clear:
+            cache_clear()
 
 
 class WorkflowTracer:

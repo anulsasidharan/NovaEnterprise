@@ -49,7 +49,18 @@ async def start_research(state: dict[str, Any]) -> dict[str, Any]:
     session_id = state["session_id"]
     workflow_id_ctx.set(session_id)
     graph = await get_graph()
-    config = {"configurable": {"thread_id": session_id}}
+    # run_name / tags / metadata label the LangSmith trace (no-ops when tracing is off).
+    # `conversation_id` groups follow-up questions; `session_id` matches the API's research id.
+    config = {
+        "configurable": {"thread_id": session_id},
+        "run_name": "nova_research",
+        "tags": ["research"],
+        "metadata": {
+            "session_id": session_id,
+            "conversation_id": state.get("conversation_id") or session_id,
+            "user_id": state.get("user_id"),
+        },
+    }
     last: dict[str, Any] = dict(state)
     try:
         async for values in graph.astream(state, config=config, stream_mode="values"):

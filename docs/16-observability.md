@@ -104,15 +104,28 @@ carrying real money – which is exactly why it is measured per session from day
 ## 4. LangSmith
 
 ```bash
-LANGCHAIN_TRACING_V2=true
-LANGCHAIN_API_KEY=ls_...
-LANGCHAIN_PROJECT=novaenterprise-intelligence
+LANGSMITH_TRACING=true
+LANGSMITH_API_KEY=lsv2_...
+LANGSMITH_ENDPOINT=https://api.smith.langchain.com
+# Either an agent address (local development)...
+LANGSMITH_AGENT_ID=nova
+LANGSMITH_AGENT_ENVIRONMENT=local
+# ...or a project (what the cloud deployments use): LANGSMITH_PROJECT / LANGCHAIN_PROJECT
 ```
 
-`configure_langsmith()` runs in the app lifespan and logs
-`LangSmith tracing enabled (project=…)`. LangSmith then shows every LLM call with its prompt, latency and
-token count. The `workflow_events` table stays the source of truth for the product UI; LangSmith is the
-developer's debugger.
+The legacy `LANGCHAIN_TRACING_V2` / `LANGCHAIN_API_KEY` / `LANGCHAIN_PROJECT` names still work.
+
+`configure_langsmith()` runs in the app lifespan, copies these from `settings` into `os.environ` (the
+SDK does not read `.env`) and logs `LangSmith tracing enabled (agent nova/local, …)`. When both
+`LANGSMITH_AGENT_*` variables are set, traces go to that agent's environment and the project variables are
+cleared: the SDK drops a run whose environment names both a project and an agent address. Agent addressing
+is a beta LangSmith feature that must be enabled for the workspace.
+
+No tracing code lives in the nodes: LangGraph traces the graph, every node and every LangChain model call
+automatically. `research_service.start_research` only labels the root run `nova_research` with
+`session_id`, `conversation_id` and `user_id` metadata, so a trace can be found from a research id.
+The `workflow_events` table stays the source of truth for the product UI; LangSmith is the developer's
+debugger.
 
 ## 5. What is deliberately NOT exposed
 
