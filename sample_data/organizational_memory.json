@@ -1,0 +1,7 @@
+[
+  {"topic": "fiscal_calendar", "content": "Fiscal quarters follow the calendar year: Q1 Jan-Mar, Q2 Apr-Jun, Q3 Jul-Sep, Q4 Oct-Dec. 'Last quarter' means the previous completed calendar quarter.", "tags": ["time", "reporting"]},
+  {"topic": "severity_scale", "content": "Incident severities: SEV1 critical service down, SEV2 critical degraded / important down, SEV3 degraded, SEV4 cosmetic. Postmortems are mandatory for SEV1 and SEV2.", "tags": ["incidents"]},
+  {"topic": "service_ownership", "content": "Every service has exactly one owning team recorded in the service catalogue; the owning team writes postmortems and proposes ADRs.", "tags": ["organisation"]},
+  {"topic": "decision_records", "content": "Architectural decisions are numbered ADR-xxx and link to the incidents they address. Status is proposed, accepted or superseded.", "tags": ["decisions"]},
+  {"topic": "critical_services", "content": "Critical-tier services are the Payments API, Identity Service and Billing Engine.", "tags": ["services"]}
+]

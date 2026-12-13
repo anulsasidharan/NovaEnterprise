@@ -1,0 +1,22 @@
+[
+  {"id": "emp-001", "name": "Maya Okafor", "title": "Engineering Manager, Payments", "team_id": "team-payments", "email": "maya.okafor@novaenterprise.example"},
+  {"id": "emp-002", "name": "Daniel Reyes", "title": "Staff Engineer, Payments", "team_id": "team-payments", "email": "daniel.reyes@novaenterprise.example"},
+  {"id": "emp-003", "name": "Sofia Lindqvist", "title": "Backend Engineer, Payments", "team_id": "team-payments", "email": "sofia.lindqvist@novaenterprise.example"},
+  {"id": "emp-004", "name": "Arjun Mehta", "title": "Backend Engineer, Payments", "team_id": "team-payments", "email": "arjun.mehta@novaenterprise.example"},
+  {"id": "emp-005", "name": "Lena Fischer", "title": "Engineering Manager, Identity", "team_id": "team-identity", "email": "lena.fischer@novaenterprise.example"},
+  {"id": "emp-006", "name": "Tomás Silva", "title": "Senior Engineer, Identity", "team_id": "team-identity", "email": "tomas.silva@novaenterprise.example"},
+  {"id": "emp-007", "name": "Grace Chen", "title": "Security Engineer", "team_id": "team-identity", "email": "grace.chen@novaenterprise.example"},
+  {"id": "emp-008", "name": "Oliver Brandt", "title": "Backend Engineer, Identity", "team_id": "team-identity", "email": "oliver.brandt@novaenterprise.example"},
+  {"id": "emp-009", "name": "Priya Nair", "title": "Head of Data Platform", "team_id": "team-data", "email": "priya.nair@novaenterprise.example"},
+  {"id": "emp-010", "name": "Ethan Walker", "title": "Data Engineer", "team_id": "team-data", "email": "ethan.walker@novaenterprise.example"},
+  {"id": "emp-011", "name": "Chloé Dubois", "title": "Search Engineer", "team_id": "team-data", "email": "chloe.dubois@novaenterprise.example"},
+  {"id": "emp-012", "name": "Hiro Tanaka", "title": "Data Engineer", "team_id": "team-data", "email": "hiro.tanaka@novaenterprise.example"},
+  {"id": "emp-013", "name": "Amara Bello", "title": "Director, Customer Success", "team_id": "team-cs", "email": "amara.bello@novaenterprise.example"},
+  {"id": "emp-014", "name": "Lucas Moreau", "title": "Portal Engineer", "team_id": "team-cs", "email": "lucas.moreau@novaenterprise.example"},
+  {"id": "emp-015", "name": "Isabella Rossi", "title": "Customer Success Manager", "team_id": "team-cs", "email": "isabella.rossi@novaenterprise.example"},
+  {"id": "emp-016", "name": "Noah Kim", "title": "SRE Lead", "team_id": "team-sre", "email": "noah.kim@novaenterprise.example"},
+  {"id": "emp-017", "name": "Fatima Al-Sayed", "title": "Site Reliability Engineer", "team_id": "team-sre", "email": "fatima.alsayed@novaenterprise.example"},
+  {"id": "emp-018", "name": "Jonas Weber", "title": "Site Reliability Engineer", "team_id": "team-sre", "email": "jonas.weber@novaenterprise.example"},
+  {"id": "emp-019", "name": "Rachel Adams", "title": "Analytics Lead", "team_id": "team-analytics", "email": "rachel.adams@novaenterprise.example"},
+  {"id": "emp-020", "name": "Samuel Osei", "title": "Analytics Engineer", "team_id": "team-analytics", "email": "samuel.osei@novaenterprise.example"}
+]

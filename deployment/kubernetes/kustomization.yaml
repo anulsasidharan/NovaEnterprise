@@ -1,0 +1,19 @@
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+namespace: novaintel
+resources:
+  - namespace.yaml
+  - configmap.yaml
+  - backend-deployment.yaml
+  - frontend-deployment.yaml
+  - services.yaml
+  - ingress.yaml
+  - hpa.yaml
+  # - secret.yaml   # create from secret.template.yaml (git-ignored)
+images:
+  - name: REGISTRY/novaintel/backend
+    newName: ghcr.io/YOUR-ORG/novaintel-backend
+    newTag: latest
+  - name: REGISTRY/novaintel/frontend
+    newName: ghcr.io/YOUR-ORG/novaintel-frontend
+    newTag: latest

@@ -1,0 +1,22 @@
+# Non-secret configuration shared by the backend.
+# TEACHING POINT: ConfigMap = plain settings, Secret = sensitive settings.
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: novaintel-backend-config
+  namespace: novaintel
+data:
+  ENVIRONMENT: "kubernetes"
+  DEMO_MODE: "true"
+  LLM_PROVIDER: "fake"
+  LLM_MODEL: ""
+  EMBEDDING_PROVIDER: "fake"
+  VECTOR_STORE: "memory"
+  QDRANT_URL: "http://qdrant:6333"
+  REDIS_URL: ""            # e.g. redis://redis:6379/0 when a Redis is deployed in the cluster
+  CORS_ORIGINS: "http://localhost:3000,http://novaintel.local"
+  LOG_LEVEL: "INFO"
+  LANGCHAIN_TRACING_V2: "false"
+  NEO4J_URI: "neo4j://localhost:7687"
+  NEO4J_USER: "neo4j"
+  GRAPH_STORE: "memory"

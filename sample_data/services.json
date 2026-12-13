@@ -1,0 +1,10 @@
+[
+  {"id": "svc-payments-api", "name": "Payments API", "slug": "payments-api", "description": "Card and bank payment processing API used by customer checkout flows.", "tier": "critical", "owning_team_id": "team-payments", "status": "operational"},
+  {"id": "svc-identity", "name": "Identity Service", "slug": "identity-service", "description": "Authentication, SSO/SAML, sessions and API tokens.", "tier": "critical", "owning_team_id": "team-identity", "status": "operational"},
+  {"id": "svc-data-pipeline", "name": "Data Pipeline", "slug": "data-pipeline", "description": "Event ingestion and nightly warehouse loads.", "tier": "important", "owning_team_id": "team-data", "status": "operational"},
+  {"id": "svc-analytics", "name": "Analytics Dashboard", "slug": "analytics-dashboard", "description": "Customer-facing reporting and product analytics.", "tier": "standard", "owning_team_id": "team-analytics", "status": "operational"},
+  {"id": "svc-notifications", "name": "Notification Service", "slug": "notification-service", "description": "Email, SMS and webhook delivery.", "tier": "important", "owning_team_id": "team-sre", "status": "operational"},
+  {"id": "svc-billing", "name": "Billing Engine", "slug": "billing-engine", "description": "Invoicing, subscriptions and revenue recognition.", "tier": "critical", "owning_team_id": "team-payments", "status": "operational"},
+  {"id": "svc-portal", "name": "Customer Portal", "slug": "customer-portal", "description": "Self-service web portal for customers.", "tier": "important", "owning_team_id": "team-cs", "status": "operational"},
+  {"id": "svc-search", "name": "Search Service", "slug": "search-service", "description": "Full-text and semantic search across customer data.", "tier": "standard", "owning_team_id": "team-data", "status": "degraded"}
+]

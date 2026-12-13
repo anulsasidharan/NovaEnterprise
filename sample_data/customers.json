@@ -1,0 +1,12 @@
+[
+  {"id": "cust-acme", "name": "Acme Logistics", "industry": "Logistics", "tier": "enterprise", "region": "EU", "arr": 1250000, "status": "active", "since": "2021-03-15", "service_ids": ["svc-payments-api", "svc-identity", "svc-billing", "svc-portal", "svc-analytics"]},
+  {"id": "cust-borealis", "name": "Borealis Bank", "industry": "Financial Services", "tier": "enterprise", "region": "EU", "arr": 2100000, "status": "active", "since": "2020-09-01", "service_ids": ["svc-payments-api", "svc-identity", "svc-billing", "svc-data-pipeline"]},
+  {"id": "cust-cedar", "name": "Cedar Health", "industry": "Healthcare", "tier": "mid_market", "region": "US", "arr": 380000, "status": "active", "since": "2022-06-10", "service_ids": ["svc-identity", "svc-portal", "svc-notifications"]},
+  {"id": "cust-delta", "name": "Delta Retail", "industry": "Retail", "tier": "enterprise", "region": "US", "arr": 1680000, "status": "active", "since": "2019-11-20", "service_ids": ["svc-payments-api", "svc-billing", "svc-search", "svc-analytics"]},
+  {"id": "cust-evergreen", "name": "Evergreen Energy", "industry": "Energy", "tier": "mid_market", "region": "EU", "arr": 420000, "status": "active", "since": "2023-01-05", "service_ids": ["svc-data-pipeline", "svc-analytics", "svc-notifications"]},
+  {"id": "cust-fjord", "name": "Fjord Travel", "industry": "Travel", "tier": "smb", "region": "EU", "arr": 60000, "status": "active", "since": "2024-04-18", "service_ids": ["svc-payments-api", "svc-portal"]},
+  {"id": "cust-granite", "name": "Granite Insurance", "industry": "Insurance", "tier": "enterprise", "region": "US", "arr": 1930000, "status": "active", "since": "2020-02-28", "service_ids": ["svc-payments-api", "svc-identity", "svc-billing", "svc-data-pipeline", "svc-search"]},
+  {"id": "cust-helix", "name": "Helix Biotech", "industry": "Life Sciences", "tier": "mid_market", "region": "US", "arr": 510000, "status": "active", "since": "2022-10-03", "service_ids": ["svc-identity", "svc-data-pipeline", "svc-search"]},
+  {"id": "cust-iris", "name": "Iris Media", "industry": "Media", "tier": "smb", "region": "APAC", "arr": 45000, "status": "churn_risk", "since": "2024-08-12", "service_ids": ["svc-portal", "svc-notifications", "svc-analytics"]},
+  {"id": "cust-juniper", "name": "Juniper Foods", "industry": "Food & Beverage", "tier": "mid_market", "region": "APAC", "arr": 290000, "status": "active", "since": "2023-07-22", "service_ids": ["svc-payments-api", "svc-billing", "svc-notifications"]}
+]

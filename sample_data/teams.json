@@ -1,0 +1,8 @@
+[
+  {"id": "team-payments", "name": "Payments Platform", "lead_employee_id": "emp-001", "member_count": 5, "focus": "Payment processing, card networks, billing correctness"},
+  {"id": "team-identity", "name": "Identity", "lead_employee_id": "emp-005", "member_count": 4, "focus": "Authentication, SSO, sessions and access control"},
+  {"id": "team-data", "name": "Data Platform", "lead_employee_id": "emp-009", "member_count": 4, "focus": "Ingestion pipelines, warehouse, search indexing"},
+  {"id": "team-cs", "name": "Customer Success", "lead_employee_id": "emp-013", "member_count": 3, "focus": "Customer portal, onboarding, escalations"},
+  {"id": "team-sre", "name": "SRE", "lead_employee_id": "emp-016", "member_count": 3, "focus": "Reliability, incident management, notifications, observability"},
+  {"id": "team-analytics", "name": "Analytics", "lead_employee_id": "emp-019", "member_count": 2, "focus": "Dashboards, reporting, product analytics"}
+]

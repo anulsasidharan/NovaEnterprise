@@ -1,0 +1,28 @@
+{
+  "retrieval": [
+    {"query": "Payments API connection pool exhaustion outage April", "expected_slug": "postmortem-inc-2031-payments-api-outage", "k": 3},
+    {"query": "duplicate charges idempotency key regression release 4.18", "expected_slug": "postmortem-inc-2044-payments-idempotency-regression", "k": 3},
+    {"query": "card processor failover secondary processor automatic", "expected_slug": "adr-016-payments-processor-failover", "k": 3},
+    {"query": "SEV1 severity definition page owning team postmortem 5 business days", "expected_slug": "policy-incident-management", "k": 3},
+    {"query": "canary deployment 5% traffic automated rollback", "expected_slug": "adr-015-payments-canary-rollback", "k": 3},
+    {"query": "SAML signing certificate expired SSO logins failed", "expected_slug": "postmortem-inc-2039-identity-saml-rotation", "k": 3}
+  ],
+  "sql": [
+    {"template": "incidents_for_service_period", "params": {"service": "Payments API", "start": "2026-04-01", "end": "2026-07-01"}, "expected_values": ["INC-2031", "INC-2044", "INC-2058"]},
+    {"template": "customers_impacted_by_service_period", "params": {"service": "Payments API", "start": "2026-04-01", "end": "2026-07-01"}, "expected_values": ["Acme Logistics", "Borealis Bank", "Delta Retail", "Granite Insurance", "Juniper Foods"]},
+    {"template": "owning_team_for_service", "params": {"service": "Payments API"}, "expected_values": ["Payments Platform", "Maya Okafor"]},
+    {"template": "decisions_for_service_period", "params": {"service": "Payments API", "start": "2026-04-01", "end": "2026-07-01"}, "expected_values": ["ADR-014", "ADR-015", "ADR-016"]},
+    {"template": "incidents_for_customer", "params": {"customer": "Granite Insurance"}, "expected_values": ["INC-2039", "INC-2044", "INC-2066", "INC-2007"]}
+  ],
+  "graph": [
+    {"traversal": "impacted_customers", "args": ["Payments API", "2026-04-01", "2026-07-01"], "expected_nodes": ["Acme Logistics", "Borealis Bank", "Delta Retail", "Granite Insurance", "Juniper Foods"]},
+    {"traversal": "owning_team", "args": ["Identity Service"], "expected_nodes": ["Identity"]},
+    {"traversal": "decisions_for_incidents", "args": [["INC-2019"]], "expected_nodes": ["ADR-013"]},
+    {"traversal": "decisions_for_service", "args": ["Data Pipeline", null, null], "expected_nodes": ["ADR-012"]}
+  ],
+  "workflow": [
+    {"question": "Which customers were impacted by the Payments API last quarter, what incidents occurred, which teams own those services, and what decisions were taken to prevent recurrence?", "expected_entities": ["Acme Logistics", "INC-2031", "Payments Platform", "ADR-014"]},
+    {"question": "Which customers were impacted by the Identity Service in Q2 2026 and what decisions address those incidents?", "expected_entities": ["Granite Insurance", "ADR-011"]},
+    {"question": "Which team owns the Data Pipeline and what incidents occurred on it this year?", "expected_entities": ["Data Platform", "INC-2050"]}
+  ]
+}

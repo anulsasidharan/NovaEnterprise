@@ -1,0 +1,8 @@
+[
+  {"id": "prj-01", "name": "Payments Resilience Program", "status": "active", "team_id": "team-payments", "service_ids": ["svc-payments-api", "svc-billing"], "start_date": "2026-05-01", "target_date": "2026-10-31", "summary": "Implements ADR-014, ADR-015 and ADR-016: pooling, canary releases and processor failover for the Payments API."},
+  {"id": "prj-02", "name": "Identity Modernisation", "status": "active", "team_id": "team-identity", "service_ids": ["svc-identity"], "start_date": "2026-02-10", "target_date": "2026-09-30", "summary": "Centralised session control plane and automated certificate rotation (ADR-011)."},
+  {"id": "prj-03", "name": "Data Pipeline v2", "status": "active", "team_id": "team-data", "service_ids": ["svc-data-pipeline"], "start_date": "2026-03-01", "target_date": "2026-12-15", "summary": "Idempotent loads, schema contracts and lineage tracking (ADR-012)."},
+  {"id": "prj-04", "name": "Analytics Self-Serve", "status": "planning", "team_id": "team-analytics", "service_ids": ["svc-analytics"], "start_date": "2026-09-15", "target_date": "2027-03-31", "summary": "Self-service dashboards with near-real-time metrics."},
+  {"id": "prj-05", "name": "Portal Redesign", "status": "completed", "team_id": "team-cs", "service_ids": ["svc-portal"], "start_date": "2025-11-01", "target_date": "2026-04-30", "summary": "New portal frontend with SSR caching guardrails (ADR-010, later superseded)."},
+  {"id": "prj-06", "name": "Search Relevance", "status": "active", "team_id": "team-data", "service_ids": ["svc-search"], "start_date": "2026-07-01", "target_date": "2026-11-30", "summary": "Hybrid ranking and blue/green index rebuilds (ADR-017)."}
+]
