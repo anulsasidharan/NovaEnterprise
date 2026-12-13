@@ -479,6 +479,10 @@ error. `claude-sonnet-5` (the default) is a valid model ID; the current Sonnet i
 
 | Symptom | Cause / fix |
 |---|---|
+| Backend unhealthy, OpenAI `401 Incorrect API key provided: # empty …` | A setting in `.env` has no value, only a comment after `=` (`KEY=   # comment`). Compose reads the comment as the value. Leave such lines as just `KEY=` and put comments on their own line |
+| Compose warns `The "xyz" variable is not set` | A value in `.env` contains `$`, which Compose treats as a variable. Put the value in single quotes (`JWT_SECRET='a$b'`) or write `$$` |
+| Neo4j `Graph not found: <id>` | `NEO4J_DATABASE` names an Aura database but the backend is connected to the local container. For Aura set `NEO4J_URI`, `NEO4J_USER` (or `NEO4J_USERNAME`), `NEO4J_PASSWORD` and `NEO4J_DATABASE` in `.env`; for the local container remove them |
+| With Aura, the graph is wiped on every start | Expected with `DEMO_MODE=true`: startup clears the whole graph database and reseeds the sample data. Use a dedicated Aura instance |
 | Answers say "Offline demo answer" | Fake model in use: key missing or misnamed. Check `/health/ready` and the logs for `falling back to 'fake'` |
 | Qdrant errors about vector size after switching providers | `docker compose down -v`, then `docker compose up -d` (4.3) |
 | Neo4j authentication fails after changing `NEO4J_PASSWORD` | `docker compose down -v` (Neo4j sets its password only on first start) |

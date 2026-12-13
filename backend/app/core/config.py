@@ -10,7 +10,7 @@ from __future__ import annotations
 from functools import lru_cache
 from typing import Literal
 
-from pydantic import AliasChoices, Field
+from pydantic import AliasChoices, Field, field_validator
 from pydantic_settings import BaseSettings, SettingsConfigDict
 
 LLMProvider = Literal[
@@ -129,6 +129,16 @@ class Settings(BaseSettings):
     @property
     def uses_agent_address(self) -> bool:
         return bool(self.langsmith_agent_id and self.langsmith_agent_environment)
+
+    @field_validator("database_url")
+    @classmethod
+    def _use_async_postgres_driver(cls, v: str) -> str:
+        """Supabase hands out plain `postgresql://` URLs; the async engine needs asyncpg."""
+        v = v.strip()
+        for prefix in ("postgresql://", "postgres://", "postgresql+psycopg://", "postgresql+psycopg2://"):
+            if v.startswith(prefix):
+                return "postgresql+asyncpg://" + v[len(prefix):]
+        return v
 
     @property
     def is_sqlite(self) -> bool:
